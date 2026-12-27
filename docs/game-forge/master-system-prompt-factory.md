@@ -1,4 +1,4 @@
-# ONE-SHOT MASTER SYSTEM PROMPT — TER VALLION GAME FORGE
+# ONE-SHOT MASTER SYSTEM PROMPT — TERVALLION GAME FORGE
 ## Game Creation Platform + Asset/IP Foundry + Publisher
 
 Version 1.0 · 27 December 2026 · Target: Genspark AI Full-Stack Code
