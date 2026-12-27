@@ -1,7 +1,9 @@
 # ONE-SHOT MASTER SYSTEM PROMPT — TERVALLION GAME FORGE
 ## Game Creation Platform + Asset/IP Foundry + Publisher
 
-Version 1.0 · 27 December 2026 · Target: Genspark AI Full-Stack Code
+Version 1.1 · 27 December 2026 · Target: Genspark AI Full-Stack Code
+
+Revision adds evidence-based Lynk.id visual-IP product formats and a BYOC-first deployment model. The new sections 14–15 are binding additions to the factory execution contract.
 
 ### 0. ROLE AND DELIVERY CONTRACT
 
