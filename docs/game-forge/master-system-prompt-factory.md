@@ -243,3 +243,99 @@ Inspect before editing. If repo creation fails, do not overwrite the parent repo
 Ask only when a decision blocks safe progress; otherwise use the least-cost reversible default and record it. Never purchase, register domains, accept exclusivity, sign agreements, or publish publicly without explicit approval.
 
 **Success:** Tervallion has a functioning Game Creation + Asset/IP Foundry + Publisher platform capable of creating, governing, reviewing, packaging, and preparing future games for distribution. The first commercial game is deliberately not built in this execution. A second, game-specific master prompt will later build that title in its own repository and deployment, connected through versioned runtime/template and asset manifests.
+
+
+## 10. Deployment model decision — BYOC first, not vendor-hosted production
+
+### Terminology
+
+- BYOK (Bring Your Own Key): user supplies an API key for a third-party service, commonly an AI provider.
+- BYOC (Bring Your Own Cloud): user owns the cloud account where production workloads are deployed; the vendor may provide the control plane or deployment tooling.
+- SaaS-hosted: Tervallion owns and pays for production hosting and carries usage/cost/abuse risk.
+- Export/self-host: creator downloads a standalone package and deploys it themselves.
+
+A Cloudflare OAuth Client ID + Client Secret identifies Tervallion's registered OAuth application. It is not the user's deployment permission and is not a substitute for an API token. In OAuth, each user separately authorizes the app and grants account-scoped access. Never ask each creator to invent a client ID and client secret for the Tervallion app.
+
+### Recommended launch model
+
+Use a hybrid Tervallion control plane + customer-owned production deployment:
+
+1. Forge editor, template catalog, project metadata, rights registry, preview orchestration, and publisher console run in Tervallion's own Cloudflare Pages/Workers + separate D1 account.
+2. Factory preview is a temporary, quota-limited convenience, not unlimited free production hosting. Enforce expiry, project/build quotas, storage limits, rate limits, and abuse controls.
+3. Default production output is a deterministic standalone HTML5 ZIP or generated repository containing index.html, runtime, game spec, approved assets, manifest, license notices, and deployment README.
+4. Creator owns the destination account. For Cloudflare, the creator connects their own GitHub repository to Cloudflare Workers & Pages using the official GitHub App/native integration, or uploads the static package to their own Pages project. The game runs under the creator's account and its billing/limits.
+5. Factory stores only deployment metadata the user chooses to share: provider, account alias (not secret), repository URL, build hash, deployment URL, status, and last verified time.
+
+### MVP credential workflow — no token collection
+
+- Do not request Cloudflare API tokens, global API keys, Cloudflare passwords, or customer OAuth client secrets in the MVP.
+- Provide a guided deployment wizard with generated ZIP/repository and copy-ready instructions. User performs account connection and deployment in their own Cloudflare dashboard.
+- Use the official Cloudflare Workers & Pages GitHub App/native Git integration where supported. It authorizes selected repositories and can deploy on push without Tervallion running GitHub Actions.
+- Static HTML5 games prefer Cloudflare Pages or equivalent static hosting. Use Workers only when a real server-side function is needed.
+- Custom domain is optional and belongs to the creator.
+
+### Later BYOC automation — only after demand and security review
+
+1. Prefer provider-supported OAuth with explicit per-user consent, narrow scopes, account selection, revocation, and audit logs.
+2. If Cloudflare OAuth is unavailable or unsuitable for the exact deployment API, offer a user-created, narrowly scoped Cloudflare API token as an advanced fallback. Cloudflare's official guide supports scoped policies and account/zone restrictions; token compatibility varies by endpoint.
+3. Do not store raw tokens in D1, browser storage, source code, logs, analytics, or URLs. Persistent automation requires a dedicated secrets-vault/encryption design, key rotation, revocation, least privilege, audit, and breach response.
+4. OAuth client secret belongs only on Tervallion's trusted server, never in browser code or game exports.
+5. Make every deploy a user-confirmed action. Show destination account, project, requested scopes, resources, cost/limits, and rollback instructions first.
+
+### Cloudflare-specific cost boundary
+
+Cloudflare's documented multi-tenant architecture includes Workers for Platforms, Dispatch namespaces, SSL for SaaS, and per-tenant D1/KV/R2. Its SaaS-platform guide lists a Workers Paid plan prerequisite for Workers for Platforms/Dispatch namespaces. This is not the zero-budget MVP path. Do not build a vendor-hosted per-user Worker fleet or depend on SSL for SaaS in the initial release.
+
+### Operating and commercial consequences
+
+- Tervallion pays for the Forge control plane and capped temporary previews.
+- Creator pays their own cloud usage, custom domain, and any paid provider feature. BYOC does not mean “free forever.”
+- If a creator does not want to deploy, they can download the package or choose a free static host.
+- Never promise unlimited free hosting or unlimited free AI generation.
+- No deployment is performed on the creator's behalf in MVP; mark USER_DEPLOYED only after a real URL/evidence is supplied and checked.
+
+### Monetization aligned to this model
+
+Start with free editor + export, then monetize original templates, game kits, asset packs, source-code licenses, and studio/commercial licenses. Hosted convenience is a later product with explicit quotas and cost controls. Do not build subscription billing, metered cloud provisioning, marketplace payouts, or revenue share in MVP.
+
+
+## 10. New visual-IP and digital-product evidence (27 Dec 2026)
+
+A second Firecrawl search and scrape examined public Lynk.id storefronts, especially Bejaja Digital and Ina Digital ID.
+
+### Observable demand signal — not an audited sales report
+
+The public Bejaja Digital storefront (https://lynk.id/bejajadigital) exposes many Canva-template listings with displayed ratings around 4.8–5.0 and visible sales labels ranging from hundreds to 10RB+. One visible card titled “Template Produk Digital Canva” showed Rp25,000 and 10RB+ terjual. Other catalog examples showed prices around Rp2,500–Rp35,000 and displayed labels such as 400+, 500+, 900+, 1RB+, 2RB+, 3RB+, 5RB+, and 8RB+. These are storefront-displayed labels, not independently audited transactions or a Lynk-wide leaderboard. The scraped grid can make exact product-to-count association ambiguous; do not assign a count to a SKU unless its detail page confirms it.
+
+Other formats observed:
+- Ina Digital ID (https://lynk.id/inadigitalid): Canva video invitation templates, wedding/khitan invitations, children's daily-prayer/Asmaul Husna books, coloring-book themes, notebook covers, achievement books, coding/learning worksheets, and bundles. Visible examples approximately Rp14,000–Rp35,000; a PLR-labelled bundle appeared around Rp75,000 in search results. Catalog/price observations only.
+- JZ Spot (https://lynk.id/jznuron): printable/reusable children's worksheet activity books, visible examples around Rp10,000.
+- Bejaja Digital also lists source-code/PWA products such as POS, QR utilities, inventory, and business tools; higher-ticket listings around Rp149,000–Rp299,000 were visible. A Gacha THR HTML5 source-code offer appeared in the catalog but routed to an external marketplace. This demonstrates an offer format, not verified sales.
+
+### Product-format conclusion
+
+The strongest observable pattern in this sample is practical, ready-to-use digital utility:
+1. Editable templates (Canva/PPT/social posts/invitations).
+2. Printable activity/learning packs (coloring, maze, tracing, worksheets, flashcards).
+3. Themed bundles with coordinated files.
+4. Small software/PWA/source-code products.
+5. Practical guides/toolkits paired with reusable assets.
+
+Visual IP is the differentiation layer—original characters, illustration style, mascots, visual themes, and story-world. The monetizable format is usually the usable kit, template, printable, source code, or license, not a character image alone.
+
+### Tervallion product ladder — hypotheses to validate
+
+- Rp9,000–Rp29,000: one narrowly defined printable/visual/HTML5 mini-game pack or editable template.
+- Rp39,000–Rp89,000: themed bundle of original characters, sprites, UI, levels, printable companion activity, and instructions.
+- Rp79,000–Rp149,000: editable game template or no-code starter kit with commercial-use terms.
+- Rp149,000–Rp299,000: standalone HTML5/PWA source package with documentation and a clearly limited license.
+
+These are test prices inferred from visible listings, not optimal prices or forecasts. Validate visits, checkout conversion, purchases, refunds, support load, and net receipts.
+
+### What to emulate — and what not to copy
+
+Emulate specificity, ready-to-use utility, strong preview images, bundled value, low-friction delivery, clear buyer instructions, and a product ladder. Do not copy another seller's artwork, templates, characters, copy, source code, or PLR bundle. A PLR label does not prove every component has valid onward resale rights.
+
+### Strategic implication
+
+Do not depend only on a Game Forge subscription for first revenue. A more testable wedge is to publish original game/visual kits as digital products, use a free limited editor/preview/export workflow to attract creators, sell premium templates/assets/source-code licenses, and add hosted convenience or subscriptions only after repeated usage and willingness to pay are demonstrated.
