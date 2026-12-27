@@ -73,3 +73,12 @@ Before commercial launch, check IGRS, PSE applicability, payment/tax obligations
 ## 8. Budget guardrails
 
 No paid ads, paid AI generation, seller fees, custom domain, recurring hosting, exclusivity or paid platform commitment without explicit founder approval.
+
+
+## 9. Product formats and monetization update (27 Dec 2026)
+
+A second storefront review found a stronger observable Lynk.id pattern in editable Canva templates, children's printables/activity books, themed bundles, and small software/PWA/source-code offers. One Bejaja Digital catalog card displayed Rp25,000 and 10RB+ terjual; other catalog labels ranged from hundreds to 8RB+/10RB+. Treat these as storefront-displayed signals, not audited transactions or a platform-wide ranking. See [Lynk visual-IP product research](lynk-visual-ip-product-research.md).
+
+The strategic wedge should not rely only on a Game Forge subscription. Test original usable products first: character/sprite/UI kits, printable companions, editable game templates, standalone HTML5 mini-games, and source-code licenses. Use the free editor/preview/export as creator acquisition, then sell premium packs and licenses. Add hosted convenience or subscriptions only after measured repeat usage and willingness to pay.
+
+Test price bands (hypotheses only): Rp9k–Rp29k entry packs; Rp39k–Rp89k themed bundles; Rp79k–Rp149k editable game starters; Rp149k–Rp299k source-code packages. These are not forecasts or validated optimal prices.
