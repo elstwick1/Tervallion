@@ -4,115 +4,88 @@
 
 Keep the existing Tervallion Core web application and add a modular game platform. Do not replace Hono/TypeScript/Cloudflare Pages/D1 without evidence that the stack blocks a requirement.
 
-### Existing foundation
-- Hono + TypeScript SSR on Cloudflare Pages/Workers.
-- D1 for relational metadata and registries.
-- Existing founder admin, venture/product/IP records, evidence, milestones, audit trail.
-- Existing public portfolio and inquiry routes.
+### Repository and deployment separation
 
-### Proposed game platform components
+1. **Parent venture house:** existing repository elstwick1/Tervallion. Owns corporate site, venture portfolio, parent IP registry, and founder operations. Keep intact.
+2. **Factory/publisher product:** separate repository and deployment (proposed Tervallion-Forge). Owns creator workspaces, templates, mechanics, Asset Foundry, rights registry, publisher console, public catalog, exports and channel management.
+3. **Individual game titles:** each title gets its own repository and deployment/build. It consumes versioned runtime/template packages and explicit manifests. A game must run independently of the factory service after export.
 
-1. **Forge Web UI** — project dashboard, template selection, editor, preview, export.
-2. **Game Spec Service** — validates and versions template-specific JSON specs.
-3. **Template Registry** — records template metadata, schema, runtime compatibility, and release status.
-4. **Game Runtime** — browser-side 2D renderer and mechanics; no AI/network dependency during play.
-5. **Asset Registry** — metadata, rights, version, provenance, and storage references.
-6. **Build/Export Service** — packages runtime, config, approved assets, manifest, and documentation.
-7. **Publisher Catalog** — original game records, release channels, builds, and distribution links.
-8. **AI Adapter (later)** — provider-neutral interface for prompt interpretation and assisted content generation.
+The factory is the vendor/creation platform; individual game repositories are products/IP instances created or published through it. Keep deployments and data stores separate. The factory can register a game's canonical repo, build hash, manifest, public URL and publisher state, but must not become a runtime dependency.
 
-## 2. Recommended runtime
+## 2. Platform components
 
-Start with Canvas 2D and DOM/SVG for UI. Use a small custom runtime or a narrowly scoped library after benchmark tests. Keep the runtime independent of the editor.
+1. Forge Web UI — project dashboard, template selection, editor, preview, export.
+2. Game Spec Service — validates and versions template-specific JSON specs.
+3. Template Registry — template metadata, schema, runtime compatibility and release state.
+4. Game Runtime — browser-side 2D renderer and mechanics; no AI/network dependency during play.
+5. Asset Registry — metadata, rights, version, provenance and storage references.
+6. Rights & License Engine — exact-use permissions, evidence, attribution, dependency graph and export hard stops.
+7. Build/Export Service — packages runtime, config, approved assets, manifest and docs.
+8. Publisher Console — review, approval, immutable release snapshots, channel records.
+9. Public Catalog — approved games and asset packs.
+10. Distribution Workspace — channel-specific listing kits and evidence; Lynk.id manual listing first.
+11. AI Adapter (later) — provider-neutral prompt interpretation and assisted content generation.
 
-Do not add a large 3D engine to the first release. Consider PixiJS or Phaser only after a small benchmark prototype proves that the dependency improves delivery and remains within bundle/performance budgets. Evaluate license, version, maintenance, and bundle size before adoption.
+## 3. Runtime
 
-## 3. Cloudflare mapping
+Start with Canvas 2D and DOM/SVG for UI. Use a small custom runtime or a narrowly scoped library after benchmark tests. Keep runtime independent of editor. Do not add 3D engine to MVP. Consider PixiJS or Phaser only after benchmark proves value, bundle/performance fit and license compatibility.
+
+## 4. Cloudflare mapping
 
 | Concern | Initial option | Notes |
 |---|---|---|
-| Web app / APIs | Existing Cloudflare Pages + Hono | Preserve current app |
-| Relational metadata | Existing D1 | Add migrations only after backup and review |
-| Binary asset files | R2 | Optional until asset uploads are approved |
-| Static game builds | Pages or R2-backed delivery | Choose based on file size, caching, and access needs |
-| Background build jobs | Queues / Workers | Later, if build packaging needs async processing |
-| Rate limiting | Existing DB approach or Cloudflare controls | Review abuse and cost characteristics |
-| AI provider | BYOK/provider adapter | Disabled by default; no provider lock-in |
-| Analytics | privacy-conscious event collection | Do not add third-party tracker without approval |
+| Factory web/API | Separate Cloudflare Pages + Hono | Independent from parent |
+| Factory metadata | Separate D1 | Do not share parent production D1 |
+| Binary asset files | R2 | Only after access/cost review |
+| Static game builds | Per-game Pages project or R2-backed delivery | Separate deployment per title |
+| Background build jobs | Queues/Workers | Later if needed |
+| Auth | Clerk Google-only adapter | Configure; no hardcoded credentials |
+| AI | BYOK/provider adapter | Disabled by default |
+| Analytics | Privacy-conscious event collection | No tracker without approval |
 
-## 4. Data model proposal
+## 5. Data model proposal
 
-Additive tables; exact SQL schema must be reviewed before migration.
+Additive schema; review exact SQL before migration:
+- game_templates, template_versions, mechanics_modules, mechanics_versions;
+- game_projects, project_versions, game_specs;
+- game_builds, build_artifacts, validation_reports;
+- game_assets, asset_versions, asset_sources, asset_rights, asset_licenses, asset_evidence;
+- asset_packs, asset_pack_items, project_asset_uses;
+- publisher_submissions, review_decisions, release_snapshots;
+- game_catalog_entries, distribution_channels, channel_listings;
+- external_traffic_events, sales_records, payout_records (only with authorized evidence);
+- users, creator_profiles, organizations, memberships, roles, audit_events, support_reports.
 
-- `game_templates`: id, slug, name, genre, version, schema_json, runtime_version, status, license_ref.
-- `game_projects`: id, owner_id, title, slug, template_id, template_version, spec_json, status, visibility, created_at, updated_at.
-- `game_builds`: id, project_id, build_number, generator_version, runtime_version, artifact_key, manifest_json, build_hash, validation_status, created_at.
-- `game_assets`: id, slug, name, asset_type, creator, source, ownership_status, license_type, license_text, commercial_use, attribution, file_key, file_hash, version, disclosure_level, review_status.
-- `game_asset_pack_items`: pack_id, asset_id, version, required_or_optional.
-- `game_project_assets`: project_id, asset_id, asset_version, usage_role.
-- `game_catalog_entries`: id, project_id, approved_build_id, slug, title, description, genre, release_status, visibility, age_rating_note, privacy_note.
-- `game_distribution_channels`: id, catalog_entry_id, channel, listing_url, external_id, exclusivity, status, terms_reviewed_at.
-- `game_playtest_sessions`: id, project_id, build_id, participant_consent, device_class, completion, feedback, created_at.
-- `game_generation_jobs`: id, project_id, provider, model, prompt_hash, input_spec_version, status, output_summary, created_at. Avoid storing raw prompts by default unless necessary and consented.
-- `game_audit_events`: actor, action, entity_type, entity_id, detail, created_at.
+Tenant-owned tables need explicit owner/org scope, foreign keys, indexes, uniqueness, timestamps, archive behavior and deletion/retention notes. Existing parent D1 is not reused.
 
-Prefer stable user IDs and explicit tenant ownership checks. Existing single-founder auth is not automatically suitable for multi-user projects. Multi-user authentication must be designed before opening Forge to external creators.
+## 6. Generator contract
 
-## 5. Generator contract
+Input: template ID/version, schema-valid spec, approved asset refs, optional level data, export target.  
+Output: deterministic build, manifest, generator/runtime/template versions, validation report, build hash.
 
-Input:
-- template ID and version;
-- schema-valid game spec;
-- approved asset references;
-- optional level data;
-- export target.
+No arbitrary executable code in project configuration. Never execute generated code in the main app origin.
 
-Output:
-- deterministic build artifact;
-- manifest with source asset IDs and license records;
-- generator/runtime/template versions;
-- validation report;
-- build hash.
+## 7. Preview and security
 
-No arbitrary executable code in project configuration. If later adding code generation, generate only within a constrained sandbox and review outputs; never execute arbitrary generated code in the main application origin.
+- Preview in sandboxed iframe with restrictive CSP.
+- Separate creator/editor origin from game runtime where feasible.
+- No admin cookies/private APIs from runtime.
+- File type/size checks, content validation, private storage and short-lived signed access.
+- Rate-limit generation/export; audit sensitive actions.
+- Keep secrets server-side; treat uploads and project descriptions as untrusted.
 
-## 6. Preview and security
+## 8. Export format
 
-- Preview game in a sandboxed iframe with a restrictive Content Security Policy.
-- Separate creator/editor origin from the playable runtime origin where feasible.
-- No ambient access to admin cookies or private APIs from game runtime.
-- Apply file type/size limits, content validation, and malware scanning strategy before accepting uploads.
-- Signed, short-lived access for private files.
-- Rate-limit generation and export endpoints.
-- Audit sensitive actions.
-- Keep secrets server-side; never expose provider keys to browser code.
-- Treat uploaded assets and project descriptions as untrusted input.
+Versioned ZIP: index.html, runtime/, game.json, assets/, manifest.json, THIRD_PARTY_NOTICES.md, README.md. Manifest records asset IDs, versions, hashes, creators, sources, license, attribution, permissions and runtime/template versions.
 
-## 7. Export format
+## 9. Versioning
 
-A versioned ZIP with:
-- `index.html`
-- `runtime/`
-- `game.json`
-- `assets/`
-- `manifest.json`
-- `THIRD_PARTY_NOTICES.md`
-- `README.md`
+Semantic versions for runtime/templates/packs. Projects pin versions. New template releases never silently rewrite existing projects. Migrations are explicit. Export builds are immutable snapshots.
 
-The manifest records asset IDs, versions, hashes, creators, sources, license types, attribution, commercial-use status, and runtime/template versions.
+## 10. Distribution / Lynk.id
 
-## 8. Versioning and compatibility
+Lynk.id is a storefront/checkout endpoint, not a public game-discovery engine. Support manual listing kit, product copy, cover, screenshots, play/download URL, license summary, buyer instructions, support contact, suggested price and tracked link. Do not invent a Lynk API or automate publishing without official authorization. Record current fee/terms snapshots and actual listing URLs only after publication is verified.
 
-- Semantic versions for runtime, templates, and asset packs.
-- Existing project specs pin their template version.
-- New template releases do not silently rewrite existing projects.
-- Migration scripts are explicit and reversible where possible.
-- Export builds are immutable snapshots.
+## 11. Operating constraints
 
-## 9. Operational constraints
-
-- Zero-cost-first and Cloudflare-first.
-- No paid AI generation, third-party hosting, domain, analytics, or marketplace commitments without founder approval.
-- No production DB migration without backup and explicit approval.
-- Keep deployment separate from code/documentation commits.
-- No CI/CD requirement; local/manual verification can be documented.
+Zero-cost-first, Cloudflare-first, separate factory/parent databases, separate game deployments. No paid services, domain, analytics, or marketplace commitments without founder approval. No production migration without backup and explicit approval. No mandatory CI/CD.
