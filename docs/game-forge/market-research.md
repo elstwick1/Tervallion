@@ -1,108 +1,112 @@
-# Market Research — Lightweight Game Opportunity
+# Market Research — Tervallion Game Forge
 
-**As of:** 27 December 2026  
-**Purpose:** Select a defensible first game niche and distribution wedge for Tervallion.  
-**Evidence status:** Secondary market research; not a substitute for first-party cohort tests.
+**Research date:** 27 December 2026  
+**Scope:** Mobile puzzle demand, HTML5/browser demand, Indonesian market signals, and small-team entry feasibility.  
+**Evidence status:** Secondary market-intelligence reports plus platform documentation. Not a first-party cohort study and not a revenue forecast.
 
 ## Executive finding
 
-The strongest first niche for a small, browser-first production system is **hybrid-casual puzzle**, with initial emphasis on Block Puzzle and Sort Puzzle mechanics. Add Screw/Unbolt-style spatial logic as a second template family after the first two are validated. Treat Merge-2 as a later expansion because its leading examples show strong monetization but typically require more content, progression, balancing, and live-ops depth.
+**2D puzzle is a real, commercially meaningful game category.** Recent market reports show puzzle as a large casual-game segment and hybrid-casual formats such as Sort, Screw, and Block growing. That does not mean every 2D puzzle game succeeds, nor does it prove that a game-creation tool will find paying customers.
 
-This is not a claim that a new entrant will reproduce market leaders. The market is competitive, user acquisition is expensive, and successful titles require differentiated design and retention.
+The recommended entry sequence is:
+1. **Sort Puzzle — first playable template and market test.** Strong recent revenue growth, a broader mid-tail than Block, and relatively fewer new launches in the latest cited half-year.
+2. **Screw/Unbolt — second prototype / challenger.** Promising individual-title and analyst signals, with room to test a distinctive board mechanic; aggregate category data remains incomplete.
+3. **Block Puzzle — later template.** Strong user demand signals, including Indonesia, but the category is crowded and concentrated.
+4. Defer Merge-2 and Match-3 until content tooling, progression, balancing, retention, and acquisition capability are stronger.
 
-## Evidence summary
+This recommendation is **a testable product hypothesis**, not a claim that Sort is guaranteed to be the most profitable niche.
 
-### Global casual market
+## What the market evidence says
 
-AppMagic's H1 2026 Casual Games Report reports puzzle at approximately **$4.9B in IAP revenue** for H1 2026 and says puzzle's share of the casual market exceeded 44%. It identifies Merge revenue at approximately **$1.3B (+74% YoY)** and 311M downloads (+22% YoY). The report also identifies Sort, Screw, and Block as fast-growing hybrid-casual puzzle formats, together generating close to $600M in IAP revenue in H1 2026. It reports Sort Puzzle revenue more than tripling year over year, while Block Puzzle releases became crowded (more than 2,000 H1 2026 releases, +89% YoY). This is both demand evidence and a warning about competition.
+### Global mobile puzzle
 
-Source: AppMagic, *Casual Games Report H1 2026: Growth Beneath the Still Surface* — https://appmagic.rocks/research/casual-report-H12026
+AppMagic's Mobile Market Landscape 2026 reports puzzle IAP revenue rising from about $7.6B in 2024 to $8.2B in 2025 (+7.6%). It also identifies Block, Logic, and Sort as fast-growing smaller subgenres, while noting their overall revenue shares remain relatively small. The same report lists approximate growth of 400% for Block, 270% for Logic, and 110% for Sort in its fastest-growing subgenre comparison. These growth rates should not be read as market size or future forecasts.
 
-AppMagic's 2025 casual report also describes Hybridcasual Puzzles as simple core loops combined with deeper progression, LiveOps, and more considered monetization. It highlights Sort, Screw, and Block as opportunity areas.
-Source: https://appmagic.rocks/research/casual-report-2025
+AppMagic's H1 2026 Casual Games Report reports Puzzle at about $4.9B IAP revenue and more than 44% of casual-game IAP revenue in that period. It says Sort, Screw, and Block together generated close to $600M IAP in H1 2026; Sort Puzzle revenue more than tripled year over year. It also reports more than 2,000 Block Puzzle releases in H1 2026 (+89% YoY), a clear competition warning.
 
-### Global genre context
+Sensor Tower's 2026 new-game debut analysis reports Puzzle represented 57% of worldwide playtime among new-game debuts in its sample. Sort games appeared in four of the top ten new Puzzle games by downloads. This is engagement and discovery evidence, not a small-studio profit guarantee.
 
-AppMagic's Mobile Market Landscape 2026 summary reports Puzzle revenue growth of 7.6% from 2024 to 2025, reaching about $8.2B, while Simulation revenue declined 4.8% despite download growth. It cautions that downloads alone do not establish revenue strength.
-Source: https://appmagic.rocks/files/view/upload/Reports/EN_MobileMarkeLandscape2026.pdf
+### Subgenre comparison
 
-Sensor Tower's 2026 new-game debut analysis says Puzzle accounted for 57% of worldwide playtime among new-game debuts in its analysis, with Sort games appearing in four of the top ten new Puzzle games by downloads. This supports engagement potential, not guaranteed outcomes for a new studio.
-Source: https://sensortower.com/blog/decoding-the-success-of-new-mobile-game-debuts-in-2026
+| Candidate | Positive signal | Main risk | Tervallion stance |
+|---|---|---|---|
+| Sort Puzzle | Strong recent revenue growth; revenue more evenly distributed across multiple titles than Block in cited analysis | Trend velocity and clones; needs a distinct core loop | **P1: first prototype** |
+| Screw / Unbolt | Strong individual title performance and positive analyst commentary; potential for novel board dynamics | No robust aggregate subgenre revenue/download/retention series in this evidence set | **P2: controlled challenger test** |
+| Block Puzzle | Strong downloads and growth; Indonesia Q1 2025 downloads reported +194.4% QoQ | More than 2,000 launches in H1 2026; revenue concentrated in a few leaders | P3: reusable template later |
+| Logic / grid / path | Lightweight, deterministic, broad design space | Aggregate commercial evidence is thinner and fragmented | P2/P3: alternative family |
+| Merge-2 | Large revenue and strong growth | Heavy content, progression, economy, live-ops and concentrated incumbents | Defer |
+| Match-3 | Very large established market | Strong incumbents, high content and UA burden | Do not enter first |
 
-### Indonesia and Southeast Asia
+Naavik's February 2026 analysis, citing Sensor Tower, reports Block Puzzle downloads up 39.4% in 2025 and an approximately 2,900% revenue increase, but notes the subgenre was only about $183M and that one title captured roughly 75% of its revenue. This illustrates why explosive growth can coexist with concentration risk.
 
-Sensor Tower's Southeast Asia Mobile Game Insights 2025 reports Indonesia as the region's leading download market in Q1 2025, with 870M downloads. Its Indonesia subgenre analysis highlighted strong quarter-over-quarter growth in Block Puzzle downloads (+194.4%) in Q1 2025, alongside Riddle (+6.6%) and Arcade Platformer/Runner (+38.2%). These are historical quarterly signals, not current monthly forecasts.
-Source PDF: https://investgame.net/wp-content/uploads/2025/06/2025_Southeast_Asia_Mobile_Game_Insights.pdf
+### Indonesia
 
-## Opportunity scoring
+Sensor Tower's Southeast Asia Mobile Game Insights 2025 reports Block Puzzle downloads in Indonesia grew 194.4% quarter-over-quarter in Q1 2025. This is a useful historical demand signal for Block, but it is not current 2026 Sort/Screw evidence and does not establish revenue, retention, or profitability for a new Indonesian game.
 
-Scores are strategic estimates for Tervallion's constraints, not externally measured market shares. 1 = weak, 5 = strong.
+Do not assume Indonesia's large download volume equals high monetization. Validate local retention and ad yield with real cohorts before spending on acquisition.
 
-| Candidate | Demand evidence | Lightweight build | Reusable templates | Differentiation headroom | Initial priority |
-|---|---:|---:|---:|---:|---|
-| Block puzzle | 5 | 5 | 5 | 2 | P1 |
-| Sort puzzle | 5 | 5 | 5 | 3 | P1 |
-| Screw / unbolt logic | 4 | 4 | 4 | 3 | P2 |
-| Grid / number / path logic | 4 | 5 | 5 | 4 | P2 |
-| Merge-2 | 5 | 3 | 4 | 3 | P3 |
-| Runner / arcade reflex | 4 | 4 | 4 | 2 | P3 |
-| Mini simulation / tycoon | 4 | 2 | 3 | 3 | P4 |
-| 3D simulator | 4 | 1 | 2 | 3 | Defer |
+## Mobile versus browser/HTML5: separate evidence tracks
 
-### Why P1 is Block + Sort
+### Mobile
 
-- Deterministic 2D rules can be represented as data and tested without generative code execution.
-- The same runtime can host multiple themes, boards, level packs, difficulty curves, and visual skins.
-- Asset production can be separated from mechanics and reused across original titles.
-- The core loop is easy to understand in a short play session and suitable for browser delivery.
-- There is current demand evidence, but saturation means Tervallion must avoid generic reskins.
+Mobile is the stronger evidence base for subgenre revenue, downloads, IAP, and user acquisition. Mobile success metrics must include D1/D7/D30 retention, ARPDAU, payer conversion, ad engagement, CPI, LTV, and contribution margin.
 
-### Why not start with 3D
+### Browser / HTML5
 
-3D adds camera, lighting, geometry, physics, device performance, asset pipeline, and QA complexity. It does not solve distribution or retention. A later 3D experiment should require a clear market signal and a specific mechanic that materially benefits from 3D.
+CrazyGames' official puzzle monetization guide says puzzle is the largest category in its top 100 games by total earnings. The guide reports 21-minute average playtime, D1 retention of 6.2%, 68% conversion, and 8.9 ad impressions per play in its platform data. These are platform-specific averages and definitions, not forecasts for Tervallion.
 
-## Differentiation thesis
+itch.io's creator FAQ says publishing is free, creators retain ownership of their uploaded content, and creators choose the platform revenue-share percentage. It is useful for self-publishing demos and downloadable asset packs, but it does not provide automatic audience discovery or ad monetization.
 
-Tervallion should not clone the top charts. Build differentiated themes and mechanics around:
-- Indonesian and Southeast Asian everyday environments, objects, crafts, food, places, and visual motifs—only where original research and cultural review support them.
-- Calm, satisfying, tactile-feeling interactions with excellent mobile responsiveness.
-- Short sessions with a meaningful progression layer.
-- Original level design and fair difficulty curves.
-- Distinctive art direction and characters, not interchangeable AI-generated skins.
-- A visible creator/asset provenance system for licensing confidence.
+**Implication:** build a portable HTML5 game, but test browser portals and mobile distribution independently. Do not infer HTML5 revenue from mobile IAP charts. A portal's SDK, review process, payout terms, exclusivity, geography, and ad rules must be checked before integration.
 
-Potential first IP family: **Everyday Logic Worlds** — a set of original puzzle titles sharing a technical runtime but each with its own visual identity, mechanics twist, and narrative wrapper. This is a proposal, not approved canon.
+## Game market versus Game Forge market
 
-## Validation before scale
+There are two distinct businesses to validate:
 
-For each prototype, test with at least 20–30 target players before public scale. This is a proposed small-sample qualitative usability gate, not statistically representative market research.
+1. **Player market:** will players repeatedly play and recommend Tervallion's original games?
+2. **Creator-tool market:** will creators use Game Forge, complete a project, export it, and pay for templates/assets or creator features?
+
+Puzzle market growth supports the first hypothesis only indirectly. It does not prove willingness to pay for a game generator. Game Forge needs separate creator interviews, task-completion tests, export tests, and eventually willingness-to-pay experiments.
+
+## Recommended validation experiment
+
+Build a small Sort Puzzle prototype with:
+- one original mechanic twist (not a clone of a named hit);
+- 20–30 hand-authored or reviewed levels;
+- responsive touch-first controls;
+- deterministic state and solvability checks;
+- local analytics only for internal tests until privacy review is complete.
+
+Build a comparable small Screw/Unbolt interaction prototype using the same art budget and playtest cohort. Test both with 20–30 target players as a qualitative usability gate, not a statistically representative market study.
 
 Measure:
-- first playable action time;
-- tutorial completion;
-- level 1–5 completion;
-- failed attempts and rage quits;
-- session length and voluntary replay;
-- device/browser errors;
-- qualitative “what made you continue/stop?” feedback.
+- first meaningful action time;
+- tutorial completion and level 1–5 completion;
+- time per level, failed attempts, voluntary replay;
+- D1 return only if consented, privacy-reviewed analytics exist;
+- perceived novelty, frustration, clarity, and desire to continue;
+- performance on representative low/mid-range Android browsers.
 
-If later publishing to mobile stores, measure D1/D7/D30 retention, payer conversion, ad engagement, ARPDAU, CPI, LTV, and contribution margin using real cohorts. Do not infer these from web prototype playtests.
+Choose the winner from actual playtest evidence, not market headlines alone.
 
-## Market caveats
+## Key limitations
 
-- App store IAP reports often exclude ad revenue, web stores, third-party Android stores, and some alternative payments.
-- Genre taxonomies differ between providers.
-- Top titles are outliers; averages and median outcomes are much lower.
-- Growth in downloads can coexist with declining revenue.
-- A game that is easy to generate is not necessarily easy to market.
-- No research in this document proves Tervallion can achieve a hit.
+- IAP reports usually exclude ad revenue and some alternative channels.
+- Market-intelligence vendors use different taxonomies and estimation methods; absolute totals may not reconcile.
+- Some subgenre growth percentages are based on small starting values.
+- No aggregate Screw/Unbolt revenue, download, retention, or Indonesia-specific cohort series was established here.
+- Platform averages are not Tervallion forecasts.
+- Top-performing games are outliers; no source proves a small studio can reproduce their UA scale or earnings.
+- No evidence here proves that Game Forge itself has paying creator demand.
 
-## Research source register
+## Sources
 
-1. AppMagic H1 2026 Casual Games Report — global casual revenue, subgenre trends.
-2. AppMagic Casual Games Report 2025 — hybrid-casual framing and competition.
-3. AppMagic Mobile Market Landscape 2026 — downloads/revenue distinction by genre.
-4. Sensor Tower 2026 new-game debut analysis — puzzle playtime and sort download signals.
-5. Sensor Tower Southeast Asia Mobile Game Insights 2025 — Indonesia downloads and subgenre signals.
+1. AppMagic, [Mobile Market Landscape 2026](https://appmagic.rocks/files/view/upload/Reports/EN_MobileMarkeLandscape2026.pdf).
+2. AppMagic, [Casual Games Report H1 2026](https://appmagic.rocks/blog/casual-report-H12026).
+3. Sensor Tower, [Decoding the Success of New Mobile Game Debuts in 2026](https://sensortower.com/blog/decoding-the-success-of-new-mobile-game-debuts-in-2026).
+4. Naavik, [How Niche Subgenres are Reshaping the Mobile Puzzle Market](https://naavik.co/digest/how-niche-subgenres-are-reshaping-the-mobile-puzzle-market/).
+5. Sensor Tower, [2025 Southeast Asia Mobile Game Insights](https://investgame.net/wp-content/uploads/2025/06/2025_Southeast_Asia_Mobile_Game_Insights.pdf).
+6. CrazyGames, [Puzzle — Ad Tips for Puzzle Games](https://docs.crazygames.com/resources/monetizing-puzzle).
+7. itch.io, [Creator FAQ](https://itch.io/docs/creators/faq).
 
-All figures should be rechecked before external investor, partner, or marketing use.
+Use the linked primary reports for external investor or partner materials and recheck their latest versions before making commercial claims.

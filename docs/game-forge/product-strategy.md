@@ -2,119 +2,70 @@
 
 ## Strategic positioning
 
-**Tervallion is a lightweight game creation and publishing ecosystem.** It helps creators assemble small playable games from structured templates and reusable assets, while building a separate portfolio of original game IP.
+**Tervallion is a constrained 2D game creation, asset/IP, and publishing ecosystem.** It helps creators assemble small playable games from structured templates and properly documented reusable assets, while building a separate portfolio of original game IP.
 
-It is not initially a general-purpose game engine competing with Unity or Unreal. It is a constrained creation tool optimized for quick, browser-first 2D games.
+It is not initially a general-purpose engine competing with Unity or Unreal.
 
 ## Three connected business lines
 
 ### 1. Game Forge — creator product
-
-Target users:
-- solo creators and beginners who want a playable 2D game without learning a full engine;
-- educators and content creators who need simple interactive games;
-- indie developers who want a faster prototype/template workflow;
-- small studios who need repeatable lightweight puzzle production.
+Target users: solo creators, educators, content creators, indie developers, and small studios.
 
 Jobs to be done:
-- turn a game idea into a playable prototype;
+- turn a small game idea into a playable prototype;
 - customize rules, levels, difficulty, theme, and UI;
 - replace assets without breaking gameplay;
-- test and export a portable web game;
-- retain project ownership and know which assets are licensed.
+- validate and export a portable web game;
+- understand which assets are licensed for which uses.
 
 ### 2. Asset Foundry — IP and asset product line
+Potential sellable formats: sprite sheets, tilesets, backgrounds, UI kits, icons, sound effects, original music, level packs, puzzle data, mechanics modules, templates, and themed bundles.
 
-Target users:
-- indie game developers;
-- small studios;
-- template buyers;
-- creators using Game Forge;
-- licensing partners.
-
-Sellable formats:
-- sprite sheets and individual sprites;
-- tilesets and backgrounds;
-- UI kits and icon packs;
-- sound effects and original music;
-- level packs and puzzle data;
-- mechanics modules and starter templates;
-- complete themed asset bundles.
+The Foundry is not merely a file library. It is a **rights-aware catalog** where each asset has provenance, version, license, attribution, and permission flags for embedding, source redistribution, resale, and sublicensing.
 
 ### 3. Tervallion Games — publisher
+Own and operate original titles. Each game page should show playable status, controls, supported devices, privacy notes, version, release notes, age/content notes, licensing contact, and distribution links.
 
-Own and operate original titles. The publisher catalog should present:
-- playable browser games;
-- downloadable game builds where suitable;
-- game pages with screenshots, controls, accessibility notes, and privacy disclosure;
-- version and release notes;
-- licensing/contact route;
-- clear distinction between free, demo, paid, and coming-soon titles.
+## Updated initial niche
 
-## Initial wedge and expansion sequence
+1. **Sort Puzzle** — first complete template and player-market test.
+2. **Screw/Unbolt** — second small prototype to test an original mechanic twist against Sort.
+3. **Block Puzzle** — later template, not the first commercial bet due to launch saturation.
+4. Grid/path/number logic as a low-cost alternative family.
+5. Merge-2 only after progression, content, save, balancing, and live-ops tooling mature.
+6. 3D, multiplayer, and simulation remain outside MVP.
 
-1. Block Puzzle template.
-2. Sort Puzzle template.
-3. Grid / path / number logic template.
-4. Screw / unbolt puzzle after interaction prototype and collision/constraint design.
-5. Merge-2 only after content tooling, progression, save model, and balancing support exist.
-6. Arcade runner / reflex as a secondary template family.
-7. Mini simulation / tycoon only when economy simulation and content authoring are mature.
-8. 3D only after a validated product case.
+The decision is evidence-led but provisional. Playtests and actual cohorts can overturn it.
+
+## Separate the two markets
+
+- **Player market:** prove that Tervallion's original games attract and retain players.
+- **Creator market:** prove that creators can complete, edit, and export a game with Game Forge, and that they value the tool enough to return or pay.
+
+Mobile puzzle growth is not proof of Game Forge creator demand. Run creator usability and willingness-to-pay tests separately.
 
 ## Product principles
 
 - Playable output before marketing claims.
-- Templates before arbitrary generated code.
+- Templates and validated data before arbitrary generated code.
 - Human-editable project configuration.
-- Assets are modular and replaceable.
-- Rights and source are visible to the operator.
+- Assets are modular, replaceable, and independently rights-governed.
 - Exported games run without a dependency on the generator service.
-- Mobile-first controls and performance.
-- Privacy by default; private projects are not public examples without consent.
-- No paid API, AI provider, domain, marketplace account, or platform deal without approval.
+- Mobile-responsive controls and performance.
+- Privacy by default.
+- No paid API, AI provider, domain, platform account, exclusivity, or recurring spend without approval.
 
 ## Value proposition
 
-**For creators:** “Turn a small game idea into a playable, editable 2D game—without starting from an empty project.”
-
-**For developers:** “Reuse tested mechanics and properly documented asset packs.”
-
-**For players:** “Discover original, lightweight games with fast loading and clear controls.”
-
-**For licensees:** “Access original game and asset IP with documented provenance and defined usage rights.”
-
-## Competitive posture
-
-Do not compete on maximum engine capability. Compete on:
-- time to first playable result;
-- template quality;
-- ease of customization;
-- consistent exports;
-- modular asset catalog;
-- trustworthy provenance;
-- a pipeline from prototype to Tervallion-published game.
+**Creators:** Turn a small game idea into a playable, editable 2D game without starting from an empty project.  
+**Developers:** Reuse tested mechanics and assets with documented usage rights.  
+**Players:** Discover original, lightweight games with clear controls.  
+**Licensees:** Access original game and asset IP with defined provenance and usage permissions.
 
 ## Success metrics
 
-North-star for Forge: **number of exported games that pass validation and are actually played by someone other than their creator.**
+Game Forge north-star: number of exported games that pass validation and are played by someone other than their creator.
 
-Supporting metrics:
-- time to first playable;
-- preview-to-export conversion;
-- successful export rate;
-- project completion rate;
-- template reuse;
-- active creators;
-- crash/error rate;
-- asset pack attach rate;
-- user-reported license clarity.
+Track creator activation, time to first playable, successful export rate, project completion, template reuse, returning creators, willingness to pay, and support burden.
 
-Publisher metrics:
-- qualified visits to game pages;
-- play starts and completion;
-- repeat sessions;
-- external platform acceptance;
-- revenue and contribution margin when monetization exists.
-
-Do not use vanity metrics alone. No KPI is considered achieved until its instrumentation and data source are verified.
+For publisher games track play starts, completion, replay, retention, ad engagement, payer conversion, revenue, and contribution margin only when actual instrumentation exists. No KPI is achieved until its source and calculation are verified.

@@ -1,56 +1,57 @@
 # Tervallion Game Forge — Blueprint
 
 **Document set:** Game Creation Engine · Reusable Asset/IP Foundry · Original Game Publisher  
-**Status:** Strategy baseline / proposed product canon, pending founder approval  
+**Status:** Research-backed strategy proposal; founder approval required for commercial commitments  
 **Date:** 27 December 2026  
 **Repository:** `elstwick1/Tervallion`  
 **Working principle:** Build What Lasts.
 
 ## Executive direction
 
-Tervallion evolves from a general venture-house portfolio site into a three-part game business:
+Tervallion is designed as three connected but separately governed business lines:
 
-1. **Game Forge** — a lightweight, browser-first 2D game creation system that turns structured briefs into playable games using validated templates, modular mechanics, and replaceable assets.
-2. **Asset Foundry** — a separately governed library of original, reusable visual, audio, UI, code, level, and documentation assets, each with provenance and rights records.
-3. **Tervallion Games** — the publisher and catalog for original games developed or commissioned by Tervallion, with distribution to owned and third-party channels.
+1. **Game Forge** — a constrained creation tool that turns structured briefs into playable games using validated templates, modular mechanics, and replaceable assets.
+2. **Asset Foundry** — a rights-aware library and potential licensing business for original visual, audio, UI, level, code, and documentation assets.
+3. **Tervallion Games** — the publisher and catalog for original games developed or commissioned by Tervallion.
 
-These are distinct product surfaces and asset domains, not one monolithic app. The existing Tervallion venture/product/IP registries remain the portfolio and governance foundation.
+The existing Tervallion Core (Hono + TypeScript + Cloudflare Pages + D1, portfolio/product/IP registries, milestones/evidence/admin) remains the foundation. This blueprint does not authorize a rewrite or production database migration.
 
-## Product thesis
+## Updated market decision
 
-Do not attempt to build a universal game engine or unrestricted text-to-game code generator in the first release. Build a **constrained, reliable game assembly engine** for a narrow family of lightweight games. The first wedge is hybrid-casual puzzle: Block, Sort, Screw/Unbolt-inspired logic, and later Merge-2. This family offers proven demand signals while remaining compatible with 2D canvas/SVG, deterministic rules, data-driven levels, and low-cost production.
+The market evidence supports **2D hybrid-casual puzzle as a promising category**, not a guarantee that any specific game or game-creation SaaS will sell.
 
-A market signal is not a guarantee of success. Tervallion must validate original mechanics, creative differentiation, retention, and unit economics before scaling.
+- **Sort Puzzle:** recommended first prototype/template because recent reports show strong revenue growth and a less concentrated competitive field than Block.
+- **Screw/Unbolt:** second experimental prototype to test differentiation; aggregate subgenre evidence is thinner.
+- **Block Puzzle:** keep as a supported future template, but do not make it the first market bet because launch competition has become intense.
+- **Merge-2 and Match-3:** defer; their content, progression, live-ops, and incumbent requirements are materially heavier.
+
+Mobile demand and browser/HTML5 demand must be validated separately. A mobile chart or IAP report does not prove browser-game revenue or demand for Game Forge itself.
 
 ## Product boundaries
 
 | Domain | Owns | Does not own |
 |---|---|---|
-| Game Forge | briefs, templates, mechanics modules, game project configs, preview, validation, export | ownership claims for third-party assets |
-| Asset Foundry | asset source files, variants, metadata, license/provenance, packs, versions | runtime orchestration |
-| Tervallion Games | original game concepts, game builds, store pages, releases, analytics evidence | user-created private projects by default |
+| Game Forge | briefs, templates, mechanics modules, project configs, preview, validation, export | rights to third-party assets by mere inclusion |
+| Asset Foundry | source files, variants, metadata, provenance, rights, licenses, packs, versions | game runtime orchestration |
+| Tervallion Games | original game concepts, builds, releases, store pages, analytics evidence | user-created private projects by default |
 | Tervallion Core | brand, venture portfolio, public catalog, inquiries, founder operations | game runtime internals unless explicitly integrated |
 
-## Recommended first product
+## First product proof
 
-**Forge Studio MVP:** create a playable 2D puzzle prototype from one of three validated templates (Block Puzzle, Sort Puzzle, Grid Logic). Users select a theme, adjust parameters, generate a level set from bounded rules, preview, edit, run automated checks, and export a standalone HTML5 build.
-
-Initial output must be a **working playable game**, not just a mockup or a source-code dump.
+Build one complete, deterministic **Sort Puzzle** template and standalone HTML5 game. The first release must be a real playable artifact, not a mockup or source-code dump. In parallel, prototype one small Screw/Unbolt mechanic variant for comparative playtesting before locking the long-term game niche.
 
 ## Non-goals for first release
 
-- 3D engine, physics-heavy simulations, multiplayer, real-time networking.
+- 3D, multiplayer, physics-heavy simulation, native app publishing, live-ops backend.
 - Unrestricted arbitrary code generation or execution of user-supplied scripts.
-- Mobile native app publishing, ad SDK integrations, live-ops backend.
-- Public user marketplace, creator payouts, subscriptions, payment processing.
-- Automated copyright or trademark clearance.
-- Guaranteed revenue, guaranteed virality, or “most profitable game” claims.
+- Public user marketplace, creator payouts, subscriptions, billing, ad SDKs.
+- Automated copyright/trademark clearance or guaranteed revenue claims.
 
 ## Canonical operating model
 
 Opportunity → Evidence → Original Game Design → Mechanics Prototype → Asset Provenance → Playtest → Product Build → Release Candidate → Distribution → Performance Review → Iteration.
 
-Every portfolio item uses explicit lifecycle status and evidence classification. Never label a prototype as published, an asset as owned, or a game as profitable without supporting evidence.
+Use explicit lifecycle states and evidence classifications. Never label a prototype as published, an asset as owned, or a game as profitable without evidence.
 
 ## Document index
 
@@ -64,11 +65,8 @@ Every portfolio item uses explicit lifecycle status and evidence classification.
 - [Roadmap](roadmap.md)
 - [Quality, safety and acceptance](quality-qa-acceptance.md)
 - [Decision register](decision-register.md)
-
-## Relationship to existing Tervallion Core
-
-Preserve the current Hono + TypeScript + Cloudflare Pages + D1 application, founder admin, venture/product/IP registries, evidence, milestones, inquiry handling, and security controls. Add game-specific domains incrementally. Do not rewrite or migrate the existing production database without backup, migration review, and explicit approval.
+- [Gap and risk register](gap-register.md)
 
 ## Approval state
 
-This blueprint is a researched proposal. Brand canon, budget, platform accounts, paid services, external registrations, production schema changes, public launch, and third-party commercial agreements remain subject to founder approval.
+This is a researched proposal. Brand canon, budget, paid services, platform accounts, registrations, production schema changes, public launch, exclusivity, and third-party commercial agreements remain subject to founder approval.

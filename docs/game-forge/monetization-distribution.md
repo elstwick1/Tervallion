@@ -2,102 +2,55 @@
 
 ## 1. Principles
 
-- Validate player value before monetization complexity.
-- Do not build payment infrastructure before a product and channel are ready.
-- Do not depend on a single marketplace or ad network.
-- Maintain direct ownership of game pages, customer relationships where consented, and asset documentation.
-- Keep a free playable demo as a discovery funnel where commercially sensible.
+- Validate player and creator value before monetization complexity.
+- Keep mobile and browser/HTML5 channels as separate economic experiments.
+- Do not depend on one marketplace, portal, or ad network.
+- Retain direct control of the canonical game and asset catalog.
+- No paid acquisition or recurring platform spend during initial validation.
 
 ## 2. Monetization by product line
 
 ### Game Forge
-Possible future models:
-- free local/limited project tier;
-- paid template and asset packs;
-- one-time export pack;
-- creator plan with higher project/build limits;
-- studio license.
-
-MVP should not implement billing. Validate whether creators complete and export games first.
+Possible future models: free limited tier, paid template/asset packs, one-time export pack, creator plan, studio license. Do not implement billing before creators complete projects and show willingness to pay.
 
 ### Asset Foundry
-Possible models:
-- free sample pack;
-- paid themed asset packs;
-- commercial-use license tiers;
-- update bundles;
-- custom commissioned asset work (only if operationally sustainable).
-
-Every paid pack must include a clear license file, asset inventory, version, file formats, and support expectations.
+Possible models: free sample pack, paid themed packs, commercial single-project license, multi-project studio license, template/mechanics license. Every paid pack must include inventory, version, formats, license, attribution, and support terms. Resale rights for every included source file must be verified.
 
 ### Tervallion Games
-Possible models:
-- free browser game with advertising, only after platform acceptance and privacy review;
-- premium downloadable version;
-- optional paid content/level packs;
-- licensing fee or revenue share;
-- sponsored/brand edition with clear disclosure.
+Potential models: ad-supported free games, premium downloadable games, paid level packs, licensing fees, or revenue share. Do not add ads/IAP to the MVP.
 
-Avoid pay-to-win or manipulative monetization. No ads in MVP.
+## 3. Distribution channel fit
 
-## 3. Channel fit
-
-| Channel | Best use | Readiness |
+| Channel | Use | Status / risk |
 |---|---|---|
-| Tervallion website | canonical catalog and direct discovery | Core foundation exists; game catalog needs build work |
-| itch.io | demos, HTML5 prototypes, downloadable games and asset packs | Early channel candidate |
-| CrazyGames | polished browser games and ad-supported distribution | Later, after performance and gameplay QA |
-| Poki | curated browser-game publishing | Later; terms/exclusivity review required |
-| Shopee | asset packs, templates, downloadable products if permitted | Validate exact category and digital-delivery policy |
-| alien.co.id | founder-suggested channel | Unverified; identify platform and terms first |
-| Google Play / Apple App Store | native mobile distribution | Defer until retention, packaging, and compliance are validated |
+| Tervallion website | Canonical catalog and direct discovery | Core exists; game catalog work remains |
+| itch.io | HTML5 demos, downloadable games, asset packs | Early self-publishing candidate; creators keep content ownership and set platform revenue share; audience acquisition is still the creator's responsibility |
+| CrazyGames | Curated browser games and ads | Later; puzzle category performs well on platform, but SDK, review, ad and payout terms must be checked |
+| Poki | Curated browser-game publishing | Later; do not accept default web exclusivity without explicit review |
+| GameDistribution / other portals | Additional HTML5 distribution | Evaluate exact revenue share, SDK, territory, and term before integration |
+| Shopee | Asset packs/templates if allowed | Verify exact digital-goods category and delivery policy |
+| alien.co.id | Founder-suggested channel | Unverified; identify platform and terms first |
+| Google Play / Apple App Store | Native mobile distribution | Defer until retention, packaging, compliance, and economics are validated |
 
-## 4. Unit economics framework
-
-For each product/channel, calculate:
+## 4. Unit economics
 
 `Net Contribution = Gross Receipts - Platform Fees - Payment Fees - Refunds - Taxes - Hosting - UA Spend - Asset/Contractor Costs - Support Costs`
 
-Track:
-- price and currency;
-- gross units/sales;
-- platform deductions;
-- refunds/chargebacks;
-- net receipts;
-- cost per acquisition where paid;
-- average revenue per user;
-- retention and repeat purchases;
-- support and update costs.
+For mobile, measure CPI, D1/D7/D30, ARPDAU, IAP conversion, ad eCPM, LTV, and contribution margin. For browser, measure portal plays, qualified playtime, retention, ad impressions, revenue per 1,000 plays, payout threshold, and platform share. For Game Forge, measure creator activation, export completion, returning creators, and paid conversion.
 
-Do not use assumed eCPM or conversion rates as forecasts. Populate only from platform dashboards or measured tests.
+Do not use platform averages as Tervallion forecasts.
 
-## 5. Launch experiments
+## 5. Low-cost experiments
 
-Experiment A — Free browser prototype:
-- goal: measure first-session completion and player feedback;
-- channel: Tervallion landing page and itch.io;
-- cost: no paid acquisition;
-- gate: at least 20–30 player tests and no critical defects.
-
-Experiment B — Asset pack:
-- goal: validate creator willingness to pay for an original, well-documented pack;
-- format: small themed 2D pack with source files, previews, and license;
-- channel: itch.io or a marketplace that explicitly supports the product;
-- gate: verify downloads, customer questions, and actual sales before producing a large library.
-
-Experiment C — Template product:
-- goal: test whether a creator can customize and export a game template;
-- format: one template with documentation and example project;
-- gate: users can complete without founder intervention.
+A. Free browser prototype on owned site/itch.io: measure first-session completion and feedback.  
+B. Compare Sort and Screw prototypes with the same playtest protocol.  
+C. Small Asset Foundry sample pack: validate downloads, license questions, and actual willingness to pay before building a large catalog.  
+D. Game Forge creator usability test: observe whether 5–10 creators can build and export without founder intervention.
 
 ## 6. Indonesia-first approach
 
-Use Indonesian and English product pages where possible. Themes can draw on familiar everyday contexts, but avoid stereotypes and third-party cultural IP. Offer clear local pricing only after payment provider, taxes, seller terms, and customer support are understood.
+Use Indonesian and English pages where feasible. Before commercial launch, check IGRS classification, PSE applicability, payment/tax obligations, platform eligibility, privacy disclosure, and customer support. Verify each requirement against current official sources before release.
 
 ## 7. Budget guardrails
 
-- No paid advertising in validation stage.
-- No paid AI generation unless approved.
-- No marketplace onboarding fees or paid seller tools without approval.
-- No custom domain or paid hosting commitment without approval.
-- Keep an explicit cost ledger and obtain approval before any recurring spend.
+No paid advertising, paid AI generation, seller fees, custom domain, recurring hosting, exclusivity, or paid platform commitment without explicit founder approval.
