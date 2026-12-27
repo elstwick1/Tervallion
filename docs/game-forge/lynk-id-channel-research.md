@@ -127,3 +127,45 @@ Official:
 Seller examples listed above.
 
 Limitations: public storefronts are not transaction databases; seller authorization was not verified; prices may change; no public best-seller rank was found; no authorized Lynk API was verified.
+
+
+## 10. New visual-IP and digital-product evidence (27 Dec 2026)
+
+A second Firecrawl search and scrape examined public Lynk.id storefronts, especially Bejaja Digital and Ina Digital ID.
+
+### Observable demand signal — not an audited sales report
+
+The public Bejaja Digital storefront (https://lynk.id/bejajadigital) exposes many Canva-template listings with displayed ratings around 4.8–5.0 and visible sales labels ranging from hundreds to 10RB+. One visible card titled “Template Produk Digital Canva” showed Rp25,000 and 10RB+ terjual. Other catalog examples showed prices around Rp2,500–Rp35,000 and displayed labels such as 400+, 500+, 900+, 1RB+, 2RB+, 3RB+, 5RB+, and 8RB+. These are storefront-displayed labels, not independently audited transactions or a Lynk-wide leaderboard. The scraped grid can make exact product-to-count association ambiguous; do not assign a count to a SKU unless its detail page confirms it.
+
+Other formats observed:
+- Ina Digital ID (https://lynk.id/inadigitalid): Canva video invitation templates, wedding/khitan invitations, children's daily-prayer/Asmaul Husna books, coloring-book themes, notebook covers, achievement books, coding/learning worksheets, and bundles. Visible examples approximately Rp14,000–Rp35,000; a PLR-labelled bundle appeared around Rp75,000 in search results. Catalog/price observations only.
+- JZ Spot (https://lynk.id/jznuron): printable/reusable children's worksheet activity books, visible examples around Rp10,000.
+- Bejaja Digital also lists source-code/PWA products such as POS, QR utilities, inventory, and business tools; higher-ticket listings around Rp149,000–Rp299,000 were visible. A Gacha THR HTML5 source-code offer appeared in the catalog but routed to an external marketplace. This demonstrates an offer format, not verified sales.
+
+### Product-format conclusion
+
+The strongest observable pattern in this sample is practical, ready-to-use digital utility:
+1. Editable templates (Canva/PPT/social posts/invitations).
+2. Printable activity/learning packs (coloring, maze, tracing, worksheets, flashcards).
+3. Themed bundles with coordinated files.
+4. Small software/PWA/source-code products.
+5. Practical guides/toolkits paired with reusable assets.
+
+Visual IP is the differentiation layer—original characters, illustration style, mascots, visual themes, and story-world. The monetizable format is usually the usable kit, template, printable, source code, or license, not a character image alone.
+
+### Tervallion product ladder — hypotheses to validate
+
+- Rp9,000–Rp29,000: one narrowly defined printable/visual/HTML5 mini-game pack or editable template.
+- Rp39,000–Rp89,000: themed bundle of original characters, sprites, UI, levels, printable companion activity, and instructions.
+- Rp79,000–Rp149,000: editable game template or no-code starter kit with commercial-use terms.
+- Rp149,000–Rp299,000: standalone HTML5/PWA source package with documentation and a clearly limited license.
+
+These are test prices inferred from visible listings, not optimal prices or forecasts. Validate visits, checkout conversion, purchases, refunds, support load, and net receipts.
+
+### What to emulate — and what not to copy
+
+Emulate specificity, ready-to-use utility, strong preview images, bundled value, low-friction delivery, clear buyer instructions, and a product ladder. Do not copy another seller's artwork, templates, characters, copy, source code, or PLR bundle. A PLR label does not prove every component has valid onward resale rights.
+
+### Strategic implication
+
+Do not depend only on a Game Forge subscription for first revenue. A more testable wedge is to publish original game/visual kits as digital products, use a free limited editor/preview/export workflow to attract creators, sell premium templates/assets/source-code licenses, and add hosted convenience or subscriptions only after repeated usage and willingness to pay are demonstrated.
