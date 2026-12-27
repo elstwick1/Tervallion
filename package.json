@@ -1,0 +1,28 @@
+{
+  "name": "tervallion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev dist --d1=tervallion-production --local --ip 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "wrangler pages dev dist --d1=tervallion-production --local --ip 0.0.0.0 --port 3000",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name tervallion --branch main",
+    "db:migrate:local": "wrangler d1 migrations apply tervallion-production --local",
+    "db:migrate:prod": "wrangler d1 migrations apply tervallion-production --remote",
+    "db:seed": "wrangler d1 execute tervallion-production --local --file=./seed.sql",
+    "db:reset": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local && npm run db:seed",
+    "db:console:local": "wrangler d1 execute tervallion-production --local",
+    "test": "wrangler d1 execute tervallion-production --local --command=\"DELETE FROM rate_limits\" >/dev/null 2>&1 || true; node tests/integration.mjs",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "hono": "^4.12.12"
+  },
+  "devDependencies": {
+    "@hono/vite-build": "^1.2.0",
+    "@hono/vite-dev-server": "^0.18.2",
+    "vite": "^6.3.5",
+    "wrangler": "^4.177.0"
+  }
+}

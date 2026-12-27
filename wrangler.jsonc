@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tervallion",
+  "compatibility_date": "2026-05-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "pages_build_output_dir": "./dist",
+  // D1: relational store for portfolio, IP registry, milestones, evidence, inquiries.
+  // Local dev uses --local SQLite with the placeholder id.
+  // BYOK production deploy: database_name/database_id are set to the real
+  // Cloudflare D1 database before the first remote deploy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tervallion-production",
+      "database_id": "local-dev-placeholder"
+    }
+  ]
+}
