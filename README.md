@@ -11,6 +11,13 @@ Working tagline: **Build What Lasts.** (draft — not yet approved brand canon)
 
 ---
 
+## Live production
+
+- **URL**: https://tervallion.pages.dev
+- **Cloudflare Pages project**: `tervallion` (branch `main`)
+- **D1**: `tervallion-production` (migrated + seeded, 27 Dec 2026)
+- **Secrets set**: `ADMIN_PASSWORD`, `SESSION_SECRET`
+
 ## Status
 
 | Area | State |
