@@ -42,7 +42,7 @@ Mobile demand and browser/HTML5 demand must be validated separately. Mobile IAP 
 - Game Forge + Asset Foundry + Publisher platform: separate repository/deployment (proposed Tervallion-Forge).
 - Each actual game: separate repository/deployment, connected through versioned template/runtime and asset manifests.
 
-See [Technical Architecture](system-architecture.md), [Lynk.id channel research](lynk-id-channel-research.md), and [Factory Master System Prompt](master-system-prompt-factory.md).
+See [Technical Architecture](system-architecture.md), [Lynk.id channel research](lynk-id-channel-research.md), [Visual-IP product research](lynk-visual-ip-product-research.md), [Deployment & hosting model](deployment-model-and-hosting.md), and [Factory Master System Prompt](master-system-prompt-factory.md).
 
 ## Factory-first execution
 
@@ -52,6 +52,8 @@ Build the factory platform first: creator workspaces, templates, asset rights, p
 
 - [Market research](market-research.md)
 - [Lynk.id channel research](lynk-id-channel-research.md)
+- [Lynk visual-IP product research](lynk-visual-ip-product-research.md)
+- [Deployment and hosting model](deployment-model-and-hosting.md)
 - [Product strategy](product-strategy.md)
 - [Product requirements](prd.md)
 - [Technical architecture](system-architecture.md)
